@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDFC Net Banking - Secure & Convenient Banking</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="landing-page">
+        <nav class="landing-nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-university brand-icon"></i>
+                    <span class="brand-text">VIT Bank</span>
+                </div>
+                <button class="btn btn--primary nav-login-btn" onclick="showLoginPage()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    NetBanking Login
+                </button>
+            </div>
+        </nav>
+
+        <main class="landing-hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Welcome to <span class="text-primary">VIT</span> NetBanking
+                    </h1>
+                    <p class="hero-subtitle">Experience secure, fast, and convenient online banking with advanced features and modern interface</p>
+                    
+                    <div class="hero-features">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Secure Banking</h3>
+                            <p>Bank-grade security with multi-factor authentication</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Mobile Friendly</h3>
+                            <p>Access your account anywhere, anytime</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>24/7 Available</h3>
+                            <p>Round-the-clock banking services</p>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg hero-btn" onclick="showLoginPage()">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login to NetBanking
+                        </button>
+                        <button class="btn btn--outline btn--lg">
+                            <i class="fas fa-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="banking-card-demo">
+                        <div class="demo-card">
+                            <div class="card-header">
+                                <span class="card-type">VIT</span>
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="card-number">**** **** **** 5678</div>
+                            <div class="card-info">
+                                <span class="card-name">SHREE CHARAN N</span>
+                                <span class="card-valid">12/28</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page hidden">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-brand">
+                        <i class="fas fa-university"></i>
+                        <h2>VIT NetBanking</h2>
+                    </div>
+                    <button class="close-btn" onclick="showLandingPage()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Customer ID</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="customerId" class="form-control" placeholder="Enter your Customer ID" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword()">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full-width login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Secure Login
+                    </button>
+
+                    <div class="login-links">
+                        <a href="#" class="login-link">Forgot Password?</a>
+                        <a href="#" class="login-link">Register for NetBanking</a>
+                    </div>
+                </form>
+
+                <div class="security-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Your security is our priority. Always logout after use.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="fas fa-university"></i>
+                    <span>HDFC Bank</span>
+                </div>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="#" class="nav-link" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showSection('sendMoney')">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send Money</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showSection('receiveMoney')">
+                            <i class="fas fa-download"></i>
+                            <span>Receive Money</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showSection('transactions')">
+                            <i class="fas fa-list"></i>
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showSection('accounts')">
+                            <i class="fas fa-university"></i>
+                            <span>My Accounts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn--outline btn--full-width logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <span class="breadcrumb-item current">Dashboard</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name">Rahul Mehta</span>
+                            <span class="user-id">Customer ID: ****5678</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="content-section active">
+                <div class="dashboard-grid">
+                    <div class="balance-card">
+                        <div class="card-header">
+                            <h3>Account Balance</h3>
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="balance-amount">
+                            <span class="currency">₹</span>
+                            <span class="amount" id="balanceAmount">2,87,650</span>
+                        </div>
+                        <div class="account-details">
+                            <span>Primary Savings - SBI****5678</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="showSection('sendMoney')">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send Money</span>
+                            </button>
+                            <button class="action-btn" onclick="showSection('receiveMoney')">
+                                <i class="fas fa-download"></i>
+                                <span>Receive Money</span>
+                            </button>
+                            <button class="action-btn" onclick="showSection('transactions')">
+                                <i class="fas fa-list"></i>
+                                <span>View Transactions</span>
+                            </button>
+                            <button class="action-btn" onclick="showSection('accounts')">
+                                <i class="fas fa-university"></i>
+                                <span>My Accounts</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="recent-transactions">
+                        <div class="section-header">
+                            <h3>Recent Transactions</h3>
+                            <a href="#" class="view-all-link" onclick="showSection('transactions')">View All</a>
+                        </div>
+                        <div class="transaction-list" id="recentTransactionsList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="pending-transfers" id="pendingTransfersCard">
+                        <div class="section-header">
+                            <h3>Pending Money Requests</h3>
+                            <span class="pending-count">3</span>
+                        </div>
+                        <div class="pending-list" id="pendingTransfersList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Send Money Section -->
+            <section id="sendMoneySection" class="content-section">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2>Send Money</h2>
+                        <p>Transfer money to your beneficiaries instantly</p>
+                    </div>
+
+                    <form id="sendMoneyForm" class="send-money-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Select Beneficiary</label>
+                                <select id="beneficiarySelect" class="form-control" required>
+                                    <option value="">Choose a beneficiary</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Amount (₹)</label>
+                                <input type="number" id="sendAmount" class="form-control" placeholder="Enter amount" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <input type="text" id="sendDescription" class="form-control" placeholder="Purpose of transfer (optional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Transfer Mode</label>
+                            <div class="transfer-modes">
+                                <label class="radio-option">
+                                    <input type="radio" name="transferMode" value="UPI" checked>
+                                    <span class="radio-custom"></span>
+                                    <div class="mode-info">
+                                        <span class="mode-name">UPI Transfer</span>
+                                        <span class="mode-desc">Instant • Free</span>
+                                    </div>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="transferMode" value="NEFT">
+                                    <span class="radio-custom"></span>
+                                    <div class="mode-info">
+                                        <span class="mode-name">NEFT Transfer</span>
+                                        <span class="mode-desc">30 mins • ₹5 fee</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--lg">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Money
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Receive Money Section -->
+            <section id="receiveMoneySection" class="content-section">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2>Receive Money</h2>
+                        <p>Accept or decline pending money transfers</p>
+                    </div>
+
+                    <div class="pending-transfers-list" id="fullPendingList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactionsSection" class="content-section">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2>Transaction History</h2>
+                        <div class="transaction-filters">
+                            <input type="text" id="transactionSearch" class="form-control search-input" placeholder="Search transactions...">
+                            <select id="transactionFilter" class="form-control filter-select">
+                                <option value="all">All Transactions</option>
+                                <option value="credit">Credits Only</option>
+                                <option value="debit">Debits Only</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="transaction-history" id="transactionHistory">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Accounts Section -->
+            <section id="accountsSection" class="content-section">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2>My Accounts</h2>
+                        <p>Manage your bank accounts</p>
+                    </div>
+
+                    <div class="accounts-grid" id="accountsGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="content-section">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2>Account Settings</h2>
+                        <p>Manage your profile and preferences</p>
+                    </div>
+
+                    <div class="settings-content">
+                        <div class="profile-section">
+                            <h3>Profile Information</h3>
+                            <div class="profile-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" value="Rahul Mehta" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" value="rahul.mehta@gmail.com">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Mobile Number</label>
+                                        <input type="tel" class="form-control" value="+91 98765 43210">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Branch</label>
+                                        <input type="text" class="form-control" value="Mumbai Central" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control">Flat 302, Orchid Heights, Andheri West, Mumbai - 400053</textarea>
+                                </div>
+                                <button class="btn btn--primary">Update Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="transferModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Transfer</h3>
+                <button class="modal-close" onclick="closeModal('transferModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="transferModalBody">
+                <!-- Populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" onclick="closeModal('transferModal')">Cancel</button>
+                <button class="btn btn--primary" onclick="confirmTransfer()">Confirm Transfer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <span>Processing...</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
